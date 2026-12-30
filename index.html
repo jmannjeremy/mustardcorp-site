@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Mustard Corp — founding early access now open. Discreet by design. For those who know." />
+<link rel="icon" href="data:," />
+<title>Mustard Corp — Coming Soon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f3f0;
+    --surface:#ffffff;
+    --surface-2:#ecece7;
+    --ink:#171713;
+    --ink-2:#55554e;
+    --ink-3:#83837a;
+    --line:#dcdcd2;
+    --gold:#a67c00;
+    --gold-bright:#d9a514;
+    --gold-soft:#f3e5bb;
+    --panel:#141410;
+    --panel-2:#1d1d18;
+    --panel-ink:#f2efe4;
+    --panel-ink-2:#b9b6a7;
+    --panel-line:#333329;
+    --radius:18px;
+    --shadow:0 24px 60px rgba(20,20,16,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0f0f0d;
+      --surface:#171713;
+      --surface-2:#1e1e19;
+      --ink:#f0eee3;
+      --ink-2:#bdbba9;
+      --ink-3:#8d8b7d;
+      --line:#2c2c25;
+      --gold:#e0b62a;
+      --gold-bright:#e8c33d;
+      --gold-soft:#332b10;
+      --panel:#171713;
+      --panel-2:#1f1f19;
+      --shadow:0 24px 60px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important;animation:none!important} }
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,select{font:inherit}
+  button,[role="button"]{min-height:40px}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--gold-bright);outline-offset:3px;border-radius:4px}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb,var(--bg) 88%,transparent);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+  .wordmark{display:flex;align-items:center;gap:11px;text-decoration:none;min-height:44px}
+  .seal{
+    width:34px;height:34px;flex:0 0 34px;border-radius:50%;
+    border:1px solid var(--gold);display:grid;place-items:center;
+    font-family:"Cormorant Garamond",Georgia,serif;font-size:19px;font-weight:600;color:var(--gold);
+    position:relative;
+  }
+  .seal::after{content:"";position:absolute;inset:3px;border-radius:50%;border:1px solid var(--line)}
+  .wordmark-text{line-height:1.15}
+  .wordmark-text strong{display:block;font-size:14px;letter-spacing:.22em;font-weight:700}
+  .wordmark-text span{display:block;font-size:10.5px;letter-spacing:.28em;color:var(--ink-3);text-transform:uppercase;margin-top:2px}
+  nav.main{display:flex;align-items:center;gap:4px}
+  nav.main a{
+    text-decoration:none;font-size:14px;font-weight:500;color:var(--ink-2);
+    padding:10px 13px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;
+  }
+  nav.main a:hover{color:var(--ink);background:var(--surface-2)}
+  nav.main a[aria-current="page"]{color:var(--ink);background:var(--surface-2)}
+  nav.main a.nav-cta{background:var(--ink);color:var(--bg);font-weight:600;padding:10px 18px}
+  nav.main a.nav-cta:hover{background:var(--gold);color:#171713}
+  .cta-short{display:none}
+  @media (max-width:640px){
+    .wrap{padding:0 16px}
+    .header-in{gap:8px}
+    .wordmark{gap:8px}
+    .wordmark-text strong{font-size:12px;letter-spacing:.16em;white-space:nowrap}
+    .wordmark-text span{display:none}
+    nav.main{gap:2px}
+    nav.main a{padding:10px 8px;font-size:13.5px;white-space:nowrap}
+    nav.main a.nav-hide{display:none}
+    nav.main a.nav-cta{padding:10px 14px}
+    .cta-full{display:none}
+    .cta-short{display:inline}
+  }
+
+  /* ---------- views ---------- */
+  .view{display:none}
+  .view.active{display:block;animation:rise .45s ease both}
+  @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  /* ---------- hero ---------- */
+  .hero{padding:56px 0 0}
+  .hero-panel{
+    background:var(--panel);color:var(--panel-ink);border-radius:26px;
+    padding:clamp(34px,6vw,72px);position:relative;overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+  .hero-panel::before{
+    content:"M";position:absolute;right:-.12em;top:50%;transform:translateY(-54%);
+    font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(320px,44vw,560px);
+    line-height:1;color:transparent;-webkit-text-stroke:1px rgba(217,165,20,.20);
+    pointer-events:none;user-select:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.25fr .85fr;gap:clamp(30px,5vw,64px);position:relative}
+  @media (max-width:860px){.hero-grid{grid-template-columns:1fr}}
+  .status{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-bright)}
+  .status i{width:8px;height:8px;border-radius:50%;background:var(--gold-bright);animation:pulse 2.4s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  h1{
+    font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;
+    font-size:clamp(46px,7.2vw,84px);line-height:1.02;letter-spacing:-.01em;
+    margin:22px 0 0;max-width:11ch;text-wrap:balance;
+  }
+  h1 em{font-style:italic;color:var(--gold-bright)}
+  .lede{margin:24px 0 0;font-size:clamp(16.5px,2vw,19px);line-height:1.65;color:var(--panel-ink-2);max-width:46ch}
+  .lede strong{color:var(--panel-ink);font-weight:600}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:52px;padding:13px 26px;border-radius:999px;border:1px solid transparent;
+    font-size:15.5px;font-weight:600;text-decoration:none;cursor:pointer;
+    transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn-gold{background:var(--gold-bright);color:#1a1607}
+  .btn-gold:hover{background:#efc94e}
+  .btn-ghost{background:transparent;color:var(--panel-ink);border-color:var(--panel-line)}
+  .btn-ghost:hover{border-color:var(--gold-bright);color:var(--gold-bright)}
+  .btn-ink{background:var(--ink);color:var(--bg)}
+  .btn-ink:hover{background:var(--gold);color:#171713}
+  .btn-line{background:transparent;color:var(--ink);border-color:var(--line)}
+  .btn-line:hover{border-color:var(--gold);color:var(--gold)}
+  .btn[disabled]{opacity:.55;cursor:not-allowed}
+  .hero-note{margin:18px 0 0;font-size:13.5px;color:var(--panel-ink-2)}
+  .hero-note b{color:var(--panel-ink);font-weight:600}
+
+  /* founding card */
+  .founding{
+    background:var(--panel-2);border:1px solid var(--panel-line);border-radius:var(--radius);
+    padding:28px;align-self:start;
+  }
+  .founding h2{margin:0;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--panel-ink-2);font-weight:700}
+  .price{display:flex;align-items:baseline;gap:10px;margin-top:16px}
+  .price .amount{font-family:"Cormorant Garamond",Georgia,serif;font-size:64px;line-height:1;font-weight:600}
+  .price .per{color:var(--panel-ink-2);font-size:14px}
+  .founding ul{list-style:none;margin:22px 0 0;padding:20px 0 0;border-top:1px solid var(--panel-line);display:grid;gap:13px}
+  .founding li{display:flex;gap:11px;font-size:15px;line-height:1.5;color:var(--panel-ink)}
+  .founding li svg{flex:0 0 18px;margin-top:3px;color:var(--gold-bright)}
+  .founding li span{color:var(--panel-ink-2)}
+  .founding .btn{width:100%;margin-top:24px}
+  .founding small{display:block;margin-top:14px;text-align:center;font-size:12.5px;color:var(--panel-ink-2);line-height:1.55}
+
+  /* ---------- sections ---------- */
+  section.block{padding:clamp(52px,8vw,88px) 0 0}
+  .section-head{max-width:640px}
+  .section-head h2{
+    font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;
+    font-size:clamp(34px,4.6vw,50px);line-height:1.1;margin:0;text-wrap:balance;
+  }
+  .section-head p{margin:14px 0 0;color:var(--ink-2);font-size:16.5px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
+  @media (max-width:800px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+  .step .num{font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;color:var(--gold);font-weight:600}
+  .step h3{margin:14px 0 0;font-size:17.5px;font-weight:600;letter-spacing:-.01em}
+  .step p{margin:9px 0 0;color:var(--ink-2);font-size:15px;line-height:1.65}
+
+  .principles{margin-top:18px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+  .principle{display:grid;grid-template-columns:220px 1fr;gap:20px;padding:26px 28px}
+  .principle + .principle{border-top:1px solid var(--line)}
+  .principle h3{margin:0;font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:600;line-height:1.2}
+  .principle p{margin:2px 0 0;color:var(--ink-2);font-size:15.5px;max-width:62ch}
+  @media (max-width:680px){.principle{grid-template-columns:1fr;gap:8px;padding:22px}}
+
+  .faq{margin-top:38px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{
+    cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;
+    padding:20px 2px;font-size:16.5px;font-weight:600;min-height:52px;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;line-height:1;color:var(--gold);flex:0 0 auto}
+  .faq details[open] summary::after{content:"–"}
+  .faq .answer{padding:0 2px 22px;color:var(--ink-2);font-size:15.5px;max-width:68ch}
+  .faq .answer p{margin:0}
+  .faq .answer a{color:var(--gold);font-weight:600}
+
+  .closing{
+    margin-top:clamp(52px,8vw,88px);background:var(--panel);color:var(--panel-ink);
+    border-radius:26px;padding:clamp(36px,6vw,64px);text-align:center;
+  }
+  .closing h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:clamp(36px,5vw,56px);line-height:1.08;margin:0;text-wrap:balance}
+  .closing h2 em{font-style:italic;color:var(--gold-bright)}
+  .closing p{margin:16px auto 0;color:var(--panel-ink-2);max-width:52ch;font-size:16.5px}
+  .closing .hero-actions{justify-content:center}
+
+  /* ---------- sub-pages ---------- */
+  .page{padding-top:clamp(40px,6vw,72px)}
+  .page-head{max-width:680px}
+  .page-head .crumb{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .page-head h1{font-size:clamp(42px,6vw,64px);color:var(--ink);max-width:none;margin-top:14px}
+  .page-head h1 em{color:var(--gold)}
+  .page-head p{margin:18px 0 0;color:var(--ink-2);font-size:17px;max-width:56ch}
+  .page-grid{display:grid;grid-template-columns:1fr 400px;gap:26px;margin-top:42px;align-items:start}
+  @media (max-width:900px){.page-grid{grid-template-columns:1fr}}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(24px,4vw,34px)}
+  .card h2{margin:0;font-size:19px;font-weight:600;letter-spacing:-.01em}
+  .card h3{margin:26px 0 0;font-size:15px;font-weight:700;letter-spacing:.04em}
+  .card p{color:var(--ink-2);font-size:15.5px}
+  .card p:first-of-type{margin-top:12px}
+  .summary-rows{margin-top:20px;border-top:1px solid var(--line)}
+  .summary-row{display:flex;justify-content:space-between;gap:18px;padding:15px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .summary-row span{color:var(--ink-2)}
+  .summary-row b{font-weight:600;text-align:right}
+  .summary-row.total{font-size:17px}
+  .summary-row.total b{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;line-height:1.1}
+  .includes{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:12px}
+  .includes li{display:flex;gap:11px;font-size:15px;line-height:1.55}
+  .includes li svg{flex:0 0 18px;margin-top:3px;color:var(--gold)}
+  .includes li span{color:var(--ink-2)}
+  .card .btn{width:100%;margin-top:26px}
+  .secure-note{display:flex;gap:10px;margin-top:16px;font-size:13px;color:var(--ink-3);line-height:1.55}
+  .secure-note svg{flex:0 0 16px;margin-top:2px}
+  .notice{
+    margin-top:18px;border:1px solid var(--gold);background:var(--gold-soft);
+    border-radius:12px;padding:15px 17px;font-size:14px;line-height:1.6;color:var(--ink);
+  }
+  .notice[hidden]{display:none}
+  .notice b{font-weight:700}
+  .fineprint{font-size:13px;color:var(--ink-3);line-height:1.65;margin-top:18px}
+  .fineprint a{color:var(--gold);font-weight:600}
+
+  label.field{display:block;margin-top:20px}
+  label.field span{display:block;font-size:13.5px;font-weight:600;margin-bottom:8px}
+  label.field input{
+    width:100%;min-height:52px;padding:13px 16px;border-radius:12px;
+    border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;
+  }
+  label.field input::placeholder{color:var(--ink-3)}
+  label.field input:focus{outline:2px solid var(--gold-bright);outline-offset:1px;border-color:transparent}
+
+
+  /* legal */
+  .legal{max-width:760px;margin-top:42px}
+  .legal .updated{font-size:13.5px;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+  .legal h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:29px;font-weight:600;margin:38px 0 0;line-height:1.2}
+  .legal p,.legal li{color:var(--ink-2);font-size:15.5px;line-height:1.75}
+  .legal p{margin:12px 0 0}
+  .legal ul{margin:12px 0 0;padding-left:20px;display:grid;gap:7px}
+  .legal strong{color:var(--ink);font-weight:600}
+  .legal a{color:var(--gold);font-weight:600}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:clamp(64px,9vw,104px);border-top:1px solid var(--line)}
+  .footer-in{padding:38px 0 calc(38px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .footer-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-start}
+  .footer-brand p{margin:12px 0 0;color:var(--ink-3);font-size:13.5px;max-width:34ch;line-height:1.6}
+  .footer-links{display:flex;flex-wrap:wrap;gap:4px 8px}
+  .footer-links a{
+    text-decoration:none;color:var(--ink-2);font-size:14px;font-weight:500;
+    padding:10px 12px;min-height:40px;display:inline-flex;align-items:center;border-radius:999px;
+  }
+  .footer-links a:hover{color:var(--ink);background:var(--surface-2)}
+  .footer-base{
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
+    margin-top:30px;padding-top:22px;border-top:1px solid var(--line);
+    font-size:13px;color:var(--ink-3);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <a class="wordmark" href="#home" aria-label="Mustard Corp — home">
+      <span class="seal" aria-hidden="true">M</span>
+      <span class="wordmark-text"><strong>MUSTARD&nbsp;CORP</strong><span>Est. in private</span></span>
+    </a>
+    <nav class="main" aria-label="Main">
+      <a href="#access" data-nav="access" class="nav-hide">Early access</a>
+      <a href="#donate" data-nav="donate" class="nav-hide">Donate</a>
+      <a href="#signin" data-nav="signin">Sign in</a>
+      <a href="#access" data-nav="access" class="nav-cta" aria-label="Get early access"><span class="cta-full">Get early access</span><span class="cta-short" aria-hidden="true">Get access</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ================= HOME / COMING SOON ================= -->
+  <div class="view" id="view-home">
+    <div class="wrap">
+      <div class="hero">
+        <div class="hero-panel">
+          <div class="hero-grid">
+            <div>
+              <span class="status"><i aria-hidden="true"></i> Coming soon</span>
+              <h1>Something quiet is <em>being built.</em></h1>
+              <p class="lede">Mustard Corp is opening a small founding cohort before launch. No noise, no public roadmap — <strong>if you know, you know.</strong> Founding members are onboarded first, privately, and in order.</p>
+              <div class="hero-actions">
+                <a class="btn btn-gold" href="#access">Get early access
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+                <a class="btn btn-ghost" href="#how">How it works</a>
+              </div>
+              <p class="hero-note"><b>$49 one-time.</b> No subscription. Founding spots are limited and close at launch.</p>
+            </div>
+
+            <aside class="founding" aria-label="Founding early access">
+              <h2>Founding early access</h2>
+              <div class="price"><span class="amount">$49</span><span class="per">one-time<br>payment</span></div>
+              <ul>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div>Priority onboarding <span>— ahead of the public launch queue</span></div></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div>A private consultation slot <span>— one-to-one, before doors open</span></div></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div>Founding-member pricing <span>— locked in for what comes next</span></div></li>
+                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div>First word <span>— launch details reach you before anyone else</span></div></li>
+              </ul>
+              <a class="btn btn-gold" href="#access">Reserve my spot</a>
+              <small>Secure checkout through Stripe. Your card details never touch this site.</small>
+            </aside>
+          </div>
+        </div>
+      </div>
+
+      <section class="block" id="how">
+        <div class="section-head">
+          <h2>Three steps, then you wait in good company.</h2>
+          <p>Founding access is deliberately simple. Reserve a spot, talk privately, and be first through the door when Mustard Corp opens.</p>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="num">01</div>
+            <h3>Reserve founding access</h3>
+            <p>A single $49 payment secures your place in the founding cohort. No subscription, no upsell ladder, nothing recurring.</p>
+          </article>
+          <article class="step">
+            <div class="num">02</div>
+            <h3>Private consultation</h3>
+            <p>Founding members get a one-to-one slot before launch — a quiet conversation about what you need and where you fit.</p>
+          </article>
+          <article class="step">
+            <div class="num">03</div>
+            <h3>Priority onboarding</h3>
+            <p>When the doors open, founding members are onboarded first, in the order they reserved, at founding-member pricing.</p>
+          </article>
+        </div>
+
+        <div class="principles">
+          <div class="principle">
+            <h3>Discreet by design</h3>
+            <p>Mustard Corp does not publish a roadmap, a client list, or a pitch deck. What is shared is shared with members, in private, when it matters.</p>
+          </div>
+          <div class="principle">
+            <h3>Small on purpose</h3>
+            <p>The founding cohort is kept small so every member is known by name and onboarded properly — not processed by a funnel.</p>
+          </div>
+          <div class="principle">
+            <h3>Professional, always</h3>
+            <p>Clear terms, secure payments through Stripe, and plain answers to plain questions. Quiet does not mean vague where your money is concerned.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" aria-label="Questions">
+        <div class="section-head">
+          <h2>Asked quietly, answered plainly.</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>What exactly am I buying?</summary>
+            <div class="answer"><p>Founding early access to Mustard Corp: priority onboarding at launch, a private one-to-one consultation slot before doors open, founding-member pricing on what follows, and first word on launch details. The full terms are on the <a href="#terms">Terms page</a>.</p></div>
+          </details>
+          <details>
+            <summary>Is the $49 a subscription?</summary>
+            <div class="answer"><p>No. It is a single, one-time payment. Nothing renews and nothing is charged again unless you choose to buy something later.</p></div>
+          </details>
+          <details>
+            <summary>When does Mustard Corp launch?</summary>
+            <div class="answer"><p>The launch date is shared with founding members first. Reserving now puts you at the front of the onboarding queue, in the order spots were claimed.</p></div>
+          </details>
+          <details>
+            <summary>What if I change my mind?</summary>
+            <div class="answer"><p>You may request a full refund at any time before your onboarding begins. If Mustard Corp does not launch, founding payments are refunded in full. See the <a href="#terms">Terms</a> for the details.</p></div>
+          </details>
+          <details>
+            <summary>How do I pay, and is it secure?</summary>
+            <div class="answer"><p>Checkout is handled by Stripe, one of the largest payment processors in the world. Your card details go directly to Stripe and never touch this site. Head to the <a href="#access">early access page</a> to reserve your spot.</p></div>
+          </details>
+          <details>
+            <summary>Can I support Mustard Corp without joining?</summary>
+            <div class="answer"><p>Yes — the <a href="#donate">donation page</a> accepts contributions of any size toward getting this built. Donations are gifts and do not include founding access.</p></div>
+          </details>
+        </div>
+      </section>
+
+      <div class="closing">
+        <h2>For those who <em>know.</em></h2>
+        <p>Founding spots close when the cohort is full or the doors open — whichever comes first. Reserve yours while the quiet lasts.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#access">Get early access — $49</a>
+          <a class="btn btn-ghost" href="#donate">Make a donation</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PAYMENT / EARLY ACCESS ================= -->
+  <div class="view" id="view-access">
+    <div class="wrap page">
+      <div class="page-head">
+        <span class="crumb">Founding early access</span>
+        <h1 tabindex="-1">Reserve your <em>spot.</em></h1>
+        <p>One payment, one place in the founding cohort. Review the details, then continue to secure checkout.</p>
+      </div>
+
+      <div class="page-grid">
+        <div class="card">
+          <h2>What founding access includes</h2>
+          <ul class="includes">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Priority onboarding</strong> <span>— founding members are brought in first, in reservation order, ahead of any public opening.</span></div></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Private consultation</strong> <span>— a one-to-one slot before launch to talk through what you need.</span></div></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Founding-member pricing</strong> <span>— your rate is locked in for the services that follow launch.</span></div></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>First word</strong> <span>— launch details and your onboarding invitation reach you before anyone else.</span></div></li>
+          </ul>
+
+          <h3>Refunds, plainly</h3>
+          <p>Change your mind before onboarding begins and your $49 is refunded in full. If Mustard Corp does not launch, every founding payment is refunded automatically. The complete policy is in the <a href="#terms" style="color:var(--gold);font-weight:600">Terms &amp; Conditions</a>.</p>
+
+          <h3>After you pay</h3>
+          <p>Stripe emails your receipt immediately. Your consultation invitation and onboarding details follow by email — keep an eye on the address you check out with.</p>
+        </div>
+
+        <aside class="card" aria-label="Order summary">
+          <h2>Order summary</h2>
+          <div class="summary-rows">
+            <div class="summary-row"><span>Founding early access</span><b>$49.00</b></div>
+            <div class="summary-row"><span>Billing</span><b>One-time</b></div>
+            <div class="summary-row"><span>Subscription</span><b>None</b></div>
+            <div class="summary-row total"><span>Total due today</span><b>$49</b></div>
+          </div>
+          <a class="btn btn-gold" href="https://buy.stripe.com/dRm5kDeP4cot6jD6FLdAk03">Continue to secure checkout</a>
+          <div class="secure-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <span>Payments are processed by <strong>Stripe</strong>. Card details are entered on Stripe's secure checkout and never touch this site.</span>
+          </div>
+          <p class="fineprint">By continuing you agree to the <a href="#terms">Terms &amp; Conditions</a> and <a href="#privacy">Privacy Policy</a>.</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= DONATE ================= -->
+  <div class="view" id="view-donate">
+    <div class="wrap page">
+      <div class="page-head">
+        <span class="crumb">Donations</span>
+        <h1 tabindex="-1">Support the <em>build.</em></h1>
+        <p>Mustard Corp is being built quietly and independently. If you would like to help it along — no strings, no spotlight — contributions of any size are welcome.</p>
+      </div>
+
+      <div class="page-grid">
+        <div class="card">
+          <h2>Choose an amount</h2>
+          <p>You choose the amount on Stripe's secure checkout page — it starts at $25, and you can change it to whatever you like before paying. Every contribution goes toward getting Mustard Corp launched properly.</p>
+          <p class="fineprint">Donations are voluntary gifts. They do not include founding early access, services, or equity, and are not tax-deductible. To join the founding cohort instead, see <a href="#access">early access</a>.</p>
+        </div>
+
+        <aside class="card" aria-label="Donation summary">
+          <h2>Donation summary</h2>
+          <div class="summary-rows">
+            <div class="summary-row"><span>Contribution</span><b>Your choice</b></div>
+            <div class="summary-row"><span>Preset amount</span><b>$25.00</b></div>
+            <div class="summary-row"><span>Frequency</span><b>One-time</b></div>
+            <div class="summary-row total"><span>Total</span><b>Set at checkout</b></div>
+          </div>
+          <a class="btn btn-gold" href="https://donate.stripe.com/8x29ATfT8aglfUdd49dAk04">Continue to secure checkout</a>
+          <div class="secure-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+            <span>Payments are processed by <strong>Stripe</strong>. Card details are entered on Stripe's secure checkout and never touch this site.</span>
+          </div>
+          <p class="fineprint">By continuing you agree to the <a href="#terms">Terms &amp; Conditions</a> and <a href="#privacy">Privacy Policy</a>. Thank you — genuinely.</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SIGN IN ================= -->
+  <div class="view" id="view-signin">
+    <div class="wrap page">
+      <div class="page-head">
+        <span class="crumb">Members</span>
+        <h1 tabindex="-1">Sign <em>in.</em></h1>
+        <p>The member portal opens at launch. Founding members will receive their sign-in details by email before the doors open.</p>
+      </div>
+
+      <div class="page-grid">
+        <form class="card" id="signin-form" novalidate>
+          <h2>Member sign-in</h2>
+          <label class="field">
+            <span>Email address</span>
+            <input id="signin-email" type="email" autocomplete="email" placeholder="you@example.com">
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input id="signin-password" type="password" autocomplete="current-password" placeholder="Your password">
+          </label>
+          <button class="btn btn-ink" type="submit">Sign in</button>
+          <div class="notice" id="signin-notice" hidden role="status"></div>
+          <p class="fineprint">Not a founding member yet? <a href="#access">Get early access</a> and your sign-in details will be ready for you at launch.</p>
+        </form>
+
+        <aside class="card" aria-label="About member access">
+          <h2>How access works</h2>
+          <ul class="includes">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Reserve</strong> <span>— founding access is secured with a one-time $49 payment.</span></div></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Consult</strong> <span>— your private slot is arranged by email before launch.</span></div></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><div><strong>Sign in</strong> <span>— credentials arrive with your onboarding invitation.</span></div></li>
+          </ul>
+          <p class="fineprint">Access is personal to each member. Please do not share credentials — see the <a href="#terms">Terms</a>.</p>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TERMS ================= -->
+  <div class="view" id="view-terms">
+    <div class="wrap page">
+      <div class="page-head">
+        <span class="crumb">Legal</span>
+        <h1 tabindex="-1">Terms &amp; <em>Conditions</em></h1>
+      </div>
+      <div class="legal">
+        <p class="updated">Effective December 30, 2026 · mustardcorp.com</p>
+
+        <h2>1. Who we are</h2>
+        <p>These Terms &amp; Conditions (“Terms”) govern your use of the Mustard Corp website at mustardcorp.com (the “Site”) and any purchase made through it. By using the Site or buying founding early access or making a donation, you agree to these Terms. If you do not agree, please do not use the Site.</p>
+
+        <h2>2. Founding early access</h2>
+        <p>Founding early access is a one-time purchase of <strong>$49 USD</strong> that reserves a place in Mustard Corp's founding cohort. It includes:</p>
+        <ul>
+          <li>priority onboarding when Mustard Corp launches, in the order reservations were made;</li>
+          <li>one private, one-to-one consultation slot before launch;</li>
+          <li>founding-member pricing on services offered after launch, as described at the time those services are offered; and</li>
+          <li>advance notice of launch details.</li>
+        </ul>
+        <p>Founding early access is a reservation and priority right. It is not a subscription, does not include any specific service beyond the consultation described above, and does not confer ownership, equity, or membership in any legal entity. The scope of services offered at launch will be described to founding members before onboarding, and any additional services will be subject to their own pricing and terms.</p>
+
+        <h2>3. Payments</h2>
+        <p>All payments are processed by <strong>Stripe</strong>, a third-party payment processor. Your payment card details are provided directly to Stripe and are never stored on or transmitted through this Site. Prices are in U.S. dollars. You are responsible for any taxes that may apply to your purchase. A receipt is issued by Stripe to the email address you provide at checkout.</p>
+
+        <h2>4. Refunds</h2>
+        <p>You may request a <strong>full refund</strong> of your founding early access payment at any time before your onboarding begins, for any reason. If Mustard Corp does not launch, all founding early access payments will be refunded in full. Approved refunds are returned to the original payment method through Stripe. Donations are voluntary gifts and are generally non-refundable, except where required by law or in the case of a payment made in error — contact us promptly if that happens.</p>
+
+        <h2>5. Donations</h2>
+        <p>Donations made through the Site are voluntary gifts in support of Mustard Corp's development. A donation does not purchase founding early access, services, products, or any ownership interest, and is not tax-deductible. Mustard Corp may use donated funds at its discretion in furtherance of its business.</p>
+
+        <h2>6. Member accounts</h2>
+        <p>Sign-in credentials issued to founding members are personal and non-transferable. You are responsible for keeping your credentials confidential and for all activity under your account. Notify us immediately of any unauthorized use. We may suspend or terminate access that violates these Terms.</p>
+
+        <h2>7. Acceptable use</h2>
+        <p>You agree not to misuse the Site, including attempting to gain unauthorized access to any system or account, interfering with the Site's operation, submitting false information, or using the Site for any unlawful purpose.</p>
+
+        <h2>8. Intellectual property</h2>
+        <p>The Site's content, branding, and materials are the property of Mustard Corp and may not be copied, reproduced, or used without prior written permission, except as necessary to use the Site for its intended purpose.</p>
+
+        <h2>9. No guarantees; limitation of liability</h2>
+        <p>The Site and founding early access are provided on an “as is” basis. Launch timing and the final scope of services may change; the refund rights in Section 4 are your remedy if Mustard Corp does not launch. To the maximum extent permitted by law, Mustard Corp's total liability arising from these Terms or your purchase is limited to the amount you paid. Nothing in these Terms limits liability that cannot be limited by law.</p>
+
+        <h2>10. Changes to these Terms</h2>
+        <p>We may update these Terms from time to time. The version in effect at the time of your purchase governs that purchase. Material changes will be noted on this page with a new effective date.</p>
+
+        <h2>11. Contact</h2>
+        <p>Questions about these Terms can be sent through the contact details provided to founding members, or via the email address associated with your Stripe receipt correspondence.</p>
+
+        <p class="fineprint">See also our <a href="#privacy">Privacy Policy</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PRIVACY ================= -->
+  <div class="view" id="view-privacy">
+    <div class="wrap page">
+      <div class="page-head">
+        <span class="crumb">Legal</span>
+        <h1 tabindex="-1">Privacy <em>Policy</em></h1>
+      </div>
+      <div class="legal">
+        <p class="updated">Effective December 30, 2026 · mustardcorp.com</p>
+
+        <h2>1. Our approach</h2>
+        <p>Mustard Corp is discreet by design, and that extends to your information. We collect as little as possible, we do not sell personal information, and we do not share it for advertising.</p>
+
+        <h2>2. Information we collect</h2>
+        <ul>
+          <li><strong>Purchase information.</strong> When you buy founding early access or donate, our payment processor, Stripe, collects your name, email address, and payment details. We receive your name, email address, purchase amount, and transaction confirmation from Stripe — never your full card number.</li>
+          <li><strong>Correspondence.</strong> If you email us, we keep the message and your address so we can respond and maintain records of your membership.</li>
+          <li><strong>Basic technical data.</strong> Our hosting provider may log standard technical information (such as IP address and browser type) for security and reliability.</li>
+        </ul>
+        <p>This Site does not set advertising or tracking cookies.</p>
+
+        <h2>3. How we use information</h2>
+        <ul>
+          <li>to process your payment and send your receipt;</li>
+          <li>to arrange your consultation and onboarding;</li>
+          <li>to send launch and membership updates to founding members;</li>
+          <li>to respond to your questions; and</li>
+          <li>to meet legal, tax, and accounting obligations.</li>
+        </ul>
+        <p>We do not send marketing email to people who have not purchased from us or asked to hear from us, and every membership email includes a way to opt out of non-essential messages.</p>
+
+        <h2>4. Who we share it with</h2>
+        <p>We share information only with service providers who help us operate — principally <strong>Stripe</strong> for payments, and our email and hosting providers — and only as needed for them to provide their services. We may disclose information if required by law. We never sell personal information.</p>
+
+        <h2>5. Retention</h2>
+        <p>We keep purchase and membership records for as long as needed to provide founding access and to satisfy legal and tax requirements, after which they are deleted or anonymized.</p>
+
+        <h2>6. Security</h2>
+        <p>Payments are handled on Stripe's PCI-compliant checkout. We use reasonable administrative and technical safeguards for the limited information we hold, though no system can be guaranteed perfectly secure.</p>
+
+        <h2>7. Your rights</h2>
+        <p>You may request access to, correction of, or deletion of your personal information at any time, subject to records we must keep by law. Contact us through the details provided to founding members or via your Stripe receipt correspondence, and we will respond within a reasonable time.</p>
+
+        <h2>8. Children</h2>
+        <p>The Site and founding early access are intended for adults. We do not knowingly collect information from anyone under 18.</p>
+
+        <h2>9. Changes to this policy</h2>
+        <p>If this policy changes, the updated version will be posted here with a new effective date. Material changes affecting founding members will also be communicated by email.</p>
+
+        <p class="fineprint">See also our <a href="#terms">Terms &amp; Conditions</a>.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="wordmark" href="#home" aria-label="Mustard Corp — home">
+          <span class="seal" aria-hidden="true">M</span>
+          <span class="wordmark-text"><strong>MUSTARD&nbsp;CORP</strong><span>Est. in private</span></span>
+        </a>
+        <p>Discreet by design. Founding early access is open for a limited time.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="#access">Early access</a>
+        <a href="#donate">Donate</a>
+        <a href="#signin">Sign in</a>
+        <a href="#terms">Terms &amp; Conditions</a>
+        <a href="#privacy">Privacy Policy</a>
+      </nav>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 Mustard Corp. All rights reserved.</span>
+      <span>mustardcorp.com</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var VIEWS = ["home","access","donate","signin","terms","privacy"];
+  var TITLES = {
+    home: "Mustard Corp — Coming Soon",
+    access: "Founding Early Access — Mustard Corp",
+    donate: "Donate — Mustard Corp",
+    signin: "Sign In — Mustard Corp",
+    terms: "Terms & Conditions — Mustard Corp",
+    privacy: "Privacy Policy — Mustard Corp"
+  };
+
+  function currentView(){
+    var h = (location.hash || "#home").replace("#","");
+    return VIEWS.indexOf(h) >= 0 ? h : "home";
+  }
+
+  function render(focusHeading){
+    var v = currentView();
+    VIEWS.forEach(function(name){
+      document.getElementById("view-" + name).classList.toggle("active", name === v);
+    });
+    document.querySelectorAll("[data-nav]").forEach(function(a){
+      if (a.getAttribute("data-nav") === v) a.setAttribute("aria-current","page");
+      else a.removeAttribute("aria-current");
+    });
+    document.title = TITLES[v];
+    window.scrollTo(0,0);
+    if (focusHeading && v !== "home"){
+      var h = document.querySelector("#view-" + v + " h1");
+      if (h) h.focus({preventScroll:true});
+    }
+  }
+
+  window.addEventListener("hashchange", function(){ render(true); });
+  render(false);
+
+  /* "How it works" scrolls within the home view */
+  document.querySelectorAll('a[href="#how"]').forEach(function(a){
+    a.addEventListener("click", function(e){
+      e.preventDefault();
+      var el = document.getElementById("how");
+      if (el) el.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+
+  /* ---------- sign in (portal opens at launch) ---------- */
+  document.getElementById("signin-form").addEventListener("submit", function(e){
+    e.preventDefault();
+    var notice = document.getElementById("signin-notice");
+    notice.hidden = false;
+    notice.innerHTML = "<b>The member portal opens at launch.</b> " +
+      "Founding members will receive their sign-in details by email before the doors open — nothing you typed here was sent or stored.";
+    notice.scrollIntoView({behavior:"smooth", block:"nearest"});
+  });
+</script>
+</body>
+</html>
